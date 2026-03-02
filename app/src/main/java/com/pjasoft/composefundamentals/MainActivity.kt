@@ -17,13 +17,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,6 +41,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.pjasoft.composefundamentals.components.ProductItem
+import com.pjasoft.composefundamentals.models.productList
 import com.pjasoft.composefundamentals.ui.theme.ComposeFundamentalsTheme
 import com.pjasoft.composefundamentals.ui.theme.primaryColor
 
@@ -46,7 +54,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge() // Lambdas
         setContent {
-            ComposeFundamentalsTheme {
+            ComposeFundamentalsTheme{
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     MyComplexLayout(innerPadding)
                 }
@@ -211,6 +219,30 @@ fun MyComplexLayout(innerPadding : PaddingValues){
             ) { }
         }
 
+        OutlinedTextField(
+            value = "",
+            onValueChange = {
+
+            },
+            modifier = Modifier
+                .padding(top = 30.dp)
+                .fillMaxWidth()
+                .height(50.dp)
+                .clip(CircleShape)
+                .background(Color.White),
+            placeholder = {
+                Text(
+                    text = "Busca un producto..."
+                )
+            },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = "Buscar"
+                )
+            }
+        )
+
         Box(
             modifier = Modifier
                 .padding(top=30.dp)
@@ -245,7 +277,13 @@ fun MyComplexLayout(innerPadding : PaddingValues){
         }
 
         // Product Item
-
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2)
+        )  {
+            items(productList){ product ->
+                ProductItem(product)
+            }
+        }
     }
 }
 

@@ -32,7 +32,7 @@ private val LightColorScheme = lightColorScheme(
     onSurface = Color(0xFF1C1B1F),
     */
 )
-
+// Lambda --- Callbacks
 @Composable
 fun ComposeFundamentalsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

@@ -18,31 +18,39 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import com.pjasoft.composefundamentals.models.Product
+import com.pjasoft.composefundamentals.models.productList
 import com.pjasoft.composefundamentals.ui.theme.ComposeFundamentalsTheme
 import com.pjasoft.composefundamentals.ui.theme.primaryColor
 import com.pjasoft.composefundamentals.ui.theme.superLightGray
 
 @Composable
 fun ProductItem(
+    product : Product
 ){
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(150.dp)
             .padding(top = 15.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(topStart = 20.dp))
     )
     {
-        Box(
+        AsyncImage(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .background(Color.Red)
-        ) {}
+                .background(Color.Red),
+            model = product.image,
+            contentDescription = product.title,
+            contentScale = ContentScale.Crop
+        )
         Column(
             modifier = Modifier
                 .fillMaxHeight()
@@ -52,11 +60,11 @@ fun ProductItem(
             verticalArrangement = Arrangement.SpaceAround
         ) {
             Text(
-                text = "Chicken Tikke Massala",
+                text = product.title,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "Descripcion muy larga",
+                text = product.description,
                 color = Color.Black,
                 fontSize = 10.sp
             )
@@ -66,7 +74,7 @@ fun ProductItem(
                     .padding(end = 15.dp)
             ) {
                 Text(
-                    text = "$6.55",
+                    text = product.price.toString(),
                     fontWeight = FontWeight.Bold,
                     color = primaryColor,
                     modifier = Modifier.weight(1f)
@@ -77,7 +85,7 @@ fun ProductItem(
                     tint = primaryColor
                 )
                 Text(
-                    text = "4.4"
+                    text = product.rating.toString()
                 )
 
             }
@@ -89,6 +97,8 @@ fun ProductItem(
 @Composable
 fun ProductItemPreview(){
     ComposeFundamentalsTheme() {
-        ProductItem()
+        ProductItem(
+            productList[2]
+        )
     }
 }
